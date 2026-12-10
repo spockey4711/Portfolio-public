@@ -13,15 +13,15 @@ The canonical end-to-end flow for picking up a task. Feature work integrates on 
 the main clone stays on `master`, so its working tree is always clean and ready for the next
 task. Sections below are the reference detail for each step.
 
-Trigger: a request like "do task S5-2". Tasks are tracked in Plane, not in checkboxes - see
-[task tracking (Plane)](../../private-docs/docs/project/plane.md).
+Trigger: a request like "do task S5-2". Tasks are tracked in Linear (project Portfolio), not in
+checkboxes.
 
 1. **Create the task's worktree.** `pnpm wt new <type>/<short-slug>` (e.g.
    `pnpm wt new feat/hero-section`). This branches off `origin/develop` into its own
    directory and prints the path; do all the work there. The main clone stays on `master` -
    never `git checkout` a feature branch in it. See [Worktrees](#worktrees).
-2. **Set the Plane work item to In Progress.** Find the task's item (by its `S<n>-<m>` id in
-   the title) and move it to In Progress. See [task tracking (Plane)](../../private-docs/docs/project/plane.md).
+2. **Claim the Linear issue.** Find the task's issue (by its `S<n>-<m>` id in the title) and
+   move it to In Progress.
 3. **Do the work in small commits.** One logical change per commit, Conventional Commits,
    each commit building green. See [Commits](#commits--conventional-commits).
 4. **Keep docs and changelog in sync** in the same branch - update the affected docs and
@@ -30,12 +30,9 @@ Trigger: a request like "do task S5-2". Tasks are tracked in Plane, not in check
 5. **Run the quality gate** before pushing: `pnpm lint && pnpm typecheck && pnpm test &&
    pnpm build`.
 6. **Push** the branch to `origin`.
-7. **Open a PR into `develop`** describing what changed and why, referencing the task by its
-   sprint id (`Refs: S5-2`). See [Pull requests](#pull-requests). Never self-merge.
-8. **Advance the Plane work item to Done.** The moment the PR is open and only the merge is
-   left, set the item to Done. Do not wait for the merge - a ready PR must already read Done,
-   never In Progress. Leave it In Progress only if a real follow-up beyond the merge is still
-   outstanding. See [task tracking (Plane)](../../private-docs/docs/project/plane.md).
+7. **Open a PR into `develop`** describing what changed and why, closing the task's
+   issue (`Fixes YAN-n`). See [Pull requests](#pull-requests). Never self-merge.
+8. **Set the Linear issue to In Review.** Linear sets it to Done when the PR is merged.
 9. **Hand the PR to the user**, who reviews and merges into `develop`. Merging publishes the
    updated preview image; rolling it onto the dev subdomain is a manual step (see
    [deployment](../../private-docs/docs/operations/deployment.md)). The

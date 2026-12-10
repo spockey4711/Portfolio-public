@@ -18,10 +18,10 @@ years. This file is the short version; the full detail lives in
 The branching model has two long-lived branches: feature work integrates on `develop` (which
 publishes the dev subdomain's preview image; the server rollout is a manual step), and
 `develop` is promoted to the always-deployable `master` via
-a periodic release PR. Tasks are tracked in Plane (project `PORT`), the authoritative tracker -
-move a task's work item to In Progress when you start and to Done when its PR is open. Full
-detail: [git workflow](docs/engineering/git-workflow.md#branching-model) and
-[task tracking (Plane)](private-docs/docs/project/plane.md).
+a periodic release PR. Tasks are tracked in Linear (project Portfolio), the authoritative tracker -
+move a task's issue to In Progress when you start and to In Review when its PR is open; Linear
+sets it to Done on merge. Full detail:
+[git workflow](docs/engineering/git-workflow.md#branching-model).
 
 1. **Branch** off `develop` into its own worktree: `pnpm wt new <type>/<slug>`. Never commit
    directly to `develop` or `master`; the main clone stays on `master` and each feature branch

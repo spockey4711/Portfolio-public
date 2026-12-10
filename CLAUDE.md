@@ -21,12 +21,12 @@ before non-trivial work.
   it, so parallel sessions never collide. Clean up merged worktrees with `pnpm wt gc`. See
   [`docs/engineering/git-workflow.md#worktrees`](docs/engineering/git-workflow.md#worktrees).
 - **Follow the task lifecycle.** A request like "do task S5-2" means: fetch, create the
-  worktree (off `develop`), set the task's Plane work item to **In Progress**, work in small
-  commits, run the quality gate, push, open a PR **into `develop`** (referencing the task),
-  **advance the task's Plane work item to Done in that same step** - the moment only the merge
-  is left, never wait for the merge - then hand the PR to the user to confirm and merge (the
-  main clone never moved). Never self-merge; the PR waits for the user's approval. Tasks live
-  in Plane, not in checkboxes - see [`docs/project/plane.md`](private-docs/docs/project/plane.md).
+  worktree (off `develop`), claim the Linear issue, work in small commits, run the quality
+  gate, push, open a PR **into `develop`** (`Fixes YAN-n`), set the issue to **In Review**,
+  then hand the PR to the user to confirm and merge (the main clone never moved). Never
+  self-merge; Linear sets the issue to Done on merge. Load the `linear` skill before the
+  first file change.
+  Linear project: Portfolio (PORT)
   Full steps: [`docs/engineering/git-workflow.md#task-lifecycle`](docs/engineering/git-workflow.md#task-lifecycle).
 - **Fetch before starting work.** Always `git fetch` at the beginning of a session and before creating a new branch to ensure you have the latest state from remote (prevents missing files and stale branches).
 - **English** in code, comments, docs, commits. Site copy is **German** (`de-DE`).
@@ -116,13 +116,13 @@ The project-specific rules that make "professional" concrete here already live i
   [`docs/engineering/git-workflow.md`](docs/engineering/git-workflow.md)
 - Code style / TS rules: [`docs/engineering/conventions.md`](docs/engineering/conventions.md)
 - Quality bar & tests: [`docs/engineering/quality-and-testing.md`](docs/engineering/quality-and-testing.md)
-- What to build next / task status: [Plane](private-docs/docs/project/plane.md) (authoritative tracker);
+- What to build next / task status: Linear, project Portfolio (authoritative tracker);
   each task's scope + acceptance criteria live in [`docs/project/backlog.md`](private-docs/docs/project/backlog.md)
 - Stack & structure: [`docs/architecture/`](docs/architecture/)
 - Visual truth: [`docs/design/handoff/`](docs/design/handoff/README.md),
   [`docs/design/`](docs/design/design-system.md)
 
-Precedence: ADR > general doc; design handoff is authoritative for visuals; Plane is
+Precedence: ADR > general doc; design handoff is authoritative for visuals; Linear is
 authoritative for task status and what to do next (the backlog holds each task's groomed scope).
 
 ## Agent skills
@@ -132,7 +132,7 @@ Per-repo configuration the installed engineering skills read. Edit the files und
 
 ### Issue tracker
 
-Issues and tasks live in Plane (project `PORT`), the authoritative tracker; GitHub is
+Issues and tasks live in Linear (project Portfolio), the authoritative tracker; GitHub is
 the delivery surface only (PRs into `develop`). See `private-docs/docs/agents/issue-tracker.md`.
 
 ### Domain docs
